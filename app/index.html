@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TellScope — VALORANT Tactical Scouting for Cloud9 Coaches</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">TS</div>
+    <div>
+      <h1>TellScope</h1>
+      <p>VALORANT tactical scouting — utility tells &amp; Operator profiles, from official GRID data</p>
+    </div>
+  </div>
+  <div class="mode-switch" role="group" aria-label="Scout mode">
+    <button id="modeOpponent" class="mode-btn active">Opponent Scout</button>
+    <button id="modeSelf" class="mode-btn">Cloud9 Self-Scout</button>
+  </div>
+</header>
+
+<div id="sampleBanner" class="banner" hidden>
+  SAMPLE DATA — densities shown are a development placeholder with real map-zone geometry.
+  The production build renders aggregates computed from the official GRID starter data.
+</div>
+
+<main class="layout">
+  <aside class="panel controls">
+    <h2>Scout Filters</h2>
+    <label>Team
+      <select id="teamSelect"></select>
+    </label>
+    <label>Map
+      <select id="mapSelect"></select>
+    </label>
+    <label>Side
+      <select id="sideSelect">
+        <option value="defense">Defense</option>
+        <option value="attack">Attack</option>
+      </select>
+    </label>
+    <label>Analysis Layer
+      <select id="layerSelect">
+        <option value="utility">Utility Placement Heatmap</option>
+        <option value="operator">Operator Setup Profiler</option>
+      </select>
+    </label>
+    <label id="abilityLabel">Ability
+      <select id="abilitySelect"></select>
+    </label>
+
+    <div class="evidence">
+      <h3>Evidence behind this view</h3>
+      <div class="stat-grid">
+        <div><span id="evMatches">–</span><small>matches</small></div>
+        <div><span id="evRounds">–</span><small>rounds</small></div>
+        <div><span id="evCasts">–</span><small>casts charted</small></div>
+      </div>
+      <p class="hint">Every pattern in TellScope ships with its sample size. No vibes — just tells, with receipts.</p>
+    </div>
+
+    <div class="legend">
+      <h3>Density</h3>
+      <div class="legend-bar"></div>
+      <div class="legend-scale"><span>rare</span><span>habitual</span></div>
+      <label class="check"><input type="checkbox" id="numbersToggle"> Show hard numbers on map</label>
+    </div>
+  </aside>
+
+  <section class="panel stage">
+    <div class="stage-head">
+      <h2 id="stageTitle">Utility placement</h2>
+      <span id="stageMeta" class="stage-meta"></span>
+    </div>
+    <div class="map-wrap" id="mapWrap">
+      <svg id="mapSvg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-label="Schematic map"></svg>
+      <canvas id="heatCanvas" width="1000" height="1000"></canvas>
+      <div id="zoneLabels"></div>
+    </div>
+    <p class="map-note">Schematic zone layout generated from official callout positions. Heat = share of charted casts landing in each area.</p>
+  </section>
+
+  <aside class="panel insights">
+    <h2>Top Tells</h2>
+    <ol id="hotspotList" class="hotspots"></ol>
+
+    <div class="card antistrat">
+      <h3>Anti-Strat Card</h3>
+      <p id="antistratText">Pick a layer to generate a counter-play.</p>
+    </div>
+
+    <div class="card" id="operatorCard">
+      <h3>Operator Profiler</h3>
+      <div id="operatorBody"></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div>
+    <strong>Methodology.</strong> TellScope streams official GRID series feeds and the VALORANT
+    ability supplement (each cast's precise position), converts world coordinates into map space,
+    bins casts into a density grid and assigns every cast to its nearest named callout zone.
+    Only aggregates — densities, percentages, sample sizes — are published; raw event data never
+    leaves the analysis machine, per the GRID data license.
+  </div>
+  <div>
+    <strong>Built with JetBrains.</strong> The data pipeline is laid out as a PyCharm project
+    (data wrangling, schema probing, aggregate shaping) and this web app as a WebStorm project;
+    JetBrains tool use and the committed .idea evidence are documented in the repository README.
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

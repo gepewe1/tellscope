@@ -1,0 +1,14 @@
+# Sky's The Limit 2026 hackathon data: licensed, must not be committed
+stl-hackathon-2026-grid-starter/
+grid-data/
+*.zst
+*.jsonl
+# Decompressed copies or extracts built from the data
+*.parquet
+*.sqlite
+*.duckdb
+# Pipeline caches that may contain data-derived content
+tools/valorant_maps_cache.json
+__pycache__/
+# Local Python venv for the pipeline's zstandard dependency
+tools/.venv/
